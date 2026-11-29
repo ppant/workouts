@@ -18,16 +18,26 @@ The repository combines raw workout exports, CSV summaries, and analysis scripts
 | `MAF_Data_PP_CSV.csv` | Running/MAF workout data used by the legacy R script and retained as a historical workout dataset. |
 | `MAF_Data_PP_CSV1.csv` | Alternate or later MAF workout dataset used by the legacy Python notebook. |
 
+## Export workout data from COROS
+
+Use the [COROS website](https://www.coros.com/) to access your account and request a data export:
+
+1. Sign in to your COROS account on the [COROS website](https://www.coros.com/).
+2. Open your account/profile settings and find the **Data Export** option. Menu labels may change over time.
+3. Request an export of your activity/workout data and wait for COROS to prepare it. Follow the instructions or download link provided by COROS; the export may be delivered by email.
+4. Download the ZIP archive and place it in the repository root, naming it `coros_export.zip` (or update `zip_path` in `coros_fit_to_csv.py` to match the downloaded filename).
+
+The export should include `.fit` workout files for the processing script. Keep the downloaded archive private: it contains personal activity data.
+
 ## COROS FIT export workflow
 
-1. Download the ZIP export from COROS and place it in the repository root as `coros_export.zip`.
-2. Install the Python dependencies:
+1. Install the Python dependencies:
 
    ```bash
    pip install fitparse numpy pandas
    ```
 
-3. Run:
+2. Run:
 
    ```bash
    python coros_fit_to_csv.py
