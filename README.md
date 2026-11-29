@@ -67,6 +67,17 @@ Heart-rate drift and decoupling require at least 20 heart-rate record samples. E
 install.packages(c("ggplot2", "data.table"))
 ```
 
+## Analyze the CSV with an AI tool
+
+`coros_summary.csv` can be uploaded to a capable LLM or analysis tool to assist with questions such as:
+
+- “Summarize my running progress over time.”
+- “Compare heart-rate drift and pace across easy runs.”
+- “Identify unusually high-efficiency or high-decoupling workouts.”
+- “Create an analysis script for this dataset.”
+
+Because the file contains personal health and location-related workout data, review and remove sensitive fields before sharing it. AI-generated observations should be treated as exploratory and not as medical advice.
+
 ## Notes
 
 - `.ipynb_checkpoints/` contains Jupyter-generated checkpoint files and is typically not source-controlled.
