@@ -12,11 +12,11 @@ The repository combines raw workout exports, CSV summaries, and analysis scripts
 | --- | --- |
 | `coros_fit_to_csv.py` | Extracts workout data from a COROS export ZIP and writes `coros_summary.csv`. It extracts `.fit` files from `coros_export.zip`, calculates summary metrics, and processes all nested `.fit` files under `coros_fit_files/`. |
 | `test.ipynb` | Development notebook used to install `fitparse` and inspect the fields available in COROS FIT session, record, and lap messages. Useful for understanding and debugging FIT file structures. |
-| `read_run_data.ipynb` | Python notebook that experiments with loading `MAF_Data_PP_CSV1.csv` and plotting MAF run data with Matplotlib. The plotting section is an initial draft and does not yet populate the `x` and `y` series. |
-| `plot_MAF_run_data.R` | R script that loads `MAF_Data_PP_CSV.csv` and prepares it for analysis and plotting with `ggplot2`/`data.table`. It currently reads the first relevant section of the CSV, but does not yet create the final plot. |
+| `read_run_data.ipynb` | **Legacy, unverified.** Older Python notebook that experiments with loading `MAF_Data_PP_CSV1.csv` and plotting MAF run data with Matplotlib. It has not been tested in many years; the plotting section is an initial draft and does not yet populate the `x` and `y` series. Retained for reference in case it is useful. |
+| `plot_MAF_run_data.R` | **Legacy, unverified.** Older R script that reads `MAF_Data_PP_CSV.csv` and begins preparing it for analysis with `ggplot2` and `data.table`. It has not been tested in many years and may need updates; retained for reference. |
 | `coros_summary.csv` | Generated aggregate of COROS workouts, one row per workout. It includes source filename, start time, sport, distance, duration, pace, speed, heart rate, elevation estimates, heart-rate drift, and aerobic efficiency decoupling. |
-| `MAF_Data_PP_CSV.csv` | Running/MAF workout data used by the R script and as a historical workout dataset. |
-| `MAF_Data_PP_CSV1.csv` | Alternate or later MAF workout dataset loaded by `read_run_data.ipynb`. |
+| `MAF_Data_PP_CSV.csv` | Running/MAF workout data used by the legacy R script and retained as a historical workout dataset. |
+| `MAF_Data_PP_CSV1.csv` | Alternate or later MAF workout dataset used by the legacy Python notebook. |
 
 ## COROS FIT export workflow
 
@@ -49,9 +49,9 @@ The generated CSV contains:
 
 Heart-rate drift and decoupling require at least 20 heart-rate record samples. Elevation estimates use smoothed altitude differences and may not exactly match device calculations.
 
-## MAF analysis
+## Legacy MAF analysis
 
-The MAF-related notebook and R script read workout CSV data for exploratory analysis. The R script requires:
+`read_run_data.ipynb` and `plot_MAF_run_data.R` are kept for historical reference. They have not been tested in many years and may require fixes or dependency changes before they run. The R script uses `ggplot2` and `data.table`:
 
 ```r
 install.packages(c("ggplot2", "data.table"))
@@ -60,5 +60,5 @@ install.packages(c("ggplot2", "data.table"))
 ## Notes
 
 - `.ipynb_checkpoints/` contains Jupyter-generated checkpoint files and is typically not source-controlled.
-- This repository is under active development; some notebook and R analysis code is experimental.
+- The legacy MAF notebook and R script are retained as-is; they are not currently verified or maintained.
 - COROS export and `.fit` filenames may need to be adjusted if the local export uses a different ZIP name or directory structure.
